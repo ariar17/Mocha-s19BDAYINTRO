@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Mocha! 🎀</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", sans-serif;
+  background: linear-gradient(135deg, #ffe0ec, #fff0dc, #e9ddff);
+  color: #80536c;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.scene {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  animation: fadeIn .8s ease;
+}
+
+.scene.active {
+  display: flex;
+}
+
+h1 {
+  color: #d66f9b;
+  font-size: clamp(32px, 7vw, 48px);
+}
+
+h2 {
+  color: #d66f9b;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.subtitle {
+  color: #a47c91;
+}
+
+.object {
+  font-size: clamp(100px, 25vw, 150px);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform .3s;
+  animation: bounce 2s infinite;
+}
+
+.object:hover {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.instruction {
+  font-size: 14px;
+  color: #a47c91;
+  margin-top: 10px;
+}
+
+.message {
+  background: rgba(255,255,255,.8);
+  border: 2px solid white;
+  padding: 25px;
+  border-radius: 25px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 8px 25px #b77d9b33;
+  margin: 20px auto;
+}
+
+.main-button {
+  background: #e98bb2;
+  border: none;
+  border-radius: 25px;
+  padding: 15px 28px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #c76b93;
+  transition: .2s;
+  display: inline-block;
+}
+
+.main-button:hover {
+  transform: translateY(-3px);
+  background: #dc79a3;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CONFETTI */
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.piece {
+  position: absolute;
+  top: -30px;
+  font-size: 22px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+/* FLOATING DECORATIONS */
+
+.decoration {
+  position: fixed;
+  pointer-events: none;
+  opacity: .6;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="confetti"></div>
+
+<!-- DECORATIONS -->
+
+<div class="decoration" style="top:10%;left:8%">🎀</div>
+<div class="decoration" style="top:20%;right:8%">✨</div>
+<div class="decoration" style="bottom:12%;left:10%">🌸</div>
+<div class="decoration" style="bottom:15%;right:10%">💗</div>
+
+
+<!-- SCENE 1: GIFT -->
+
+<section class="scene active" id="scene1">
+
+  <h1>A little surprise for you!</h1>
+
+  <p class="subtitle">
+    Milk bear prepared something special...
+  </p>
+
+  <button class="object" onclick="nextScene(1)">
+    <img src="milkmochamu - Copy.gif" alt="Birthday gift">
+  </button>
+
+  <p class="instruction">
+    Click the present to open it!
+  </p>
+
+</section>
+
+
+<!-- SCENE 2: LETTER -->
+
+<section class="scene" id="scene2">
+
+  <h1>For you, Mocha! 💌</h1>
+
+  <p>There's a little letter waiting for you.</p>
+
+  <button class="object" onclick="nextScene(2)">
+    <img src="milk-and-mocha-hug.gif" alt="Birthday letter">
+  </button>
+
+  <p class="instruction">
+    Click the Mocha randomly finding Milk on his phone to open !
+  </p>
+
+</section>
+
+
+<!-- SCENE 3: CELEBRATION -->
+
+<section class="scene" id="scene3">
+
+  <h1>It's your special day!!</h1>
+
+  <p>
+    More fries, more burgers, and more pups!
+  </p>
+
+  <button class="object" onclick="nextScene(3)">
+    <img src="milkmocha-goodnight.gif" alt="Birthday letter">
+  </button>
+
+  <p class="instruction">
+    Click the hugging milk and mocha to see the surprise lalal!
+  </p>
+
+</section>
+
+
+<!-- SCENE 4: CAKE -->
+
+<section class="scene" id="scene4">
+
+  <h1>HAPPY BIRTHDAY, MOCHA! 🎂</h1>
+
+  <p>A message for you!</p>
+
+  <button class="object" onclick="finalSurprise()">
+    <img src="milkmocha-dance.gif" alt="Birthday letter">
+  </button>
+
+  <p class="instruction" id="cakeInstruction">
+    Click the milk and mocha dancing for your surprise!
+  </p>
+
+  <div id="finalMessage" class="message hidden">
+
+    <h2>Happy Birthday!! 💗</h2>
+
+    <p>
+      Thank you Mocha for being so kin and patient.
+      Let God grow you to be a man of God and to produce
+      more fruit for His Kingdom.
+    </p>
+
+    <p>
+      I hope you're not upset I used Ai.
+      Click below bear!
+    </p>
+
+    <h2>Have the best birthday ever! 🎀</h2>
+
+    <!-- CHANGE THIS LINK TO YOUR OWN URL -->
+
+    <a
+      href="https://example.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="main-button"
+      id="finalLink"
+    >
+      One more surprise! 💗
+    </a>
+
+  </div>
+
+</section>
+
+
+<script>
+
+// ===================================
+// AUDIO FILES
+// ===================================
+
+const songs = [
+  new Audio("Audio1.mp3"),
+  new Audio("Audio 2.mp3"),
+  new Audio("Audio3.mp3"),
+  new Audio("Audio 4.mp3")
+];
+
+// Stop previous song and play the next one
+
+function playSong(index) {
+
+  songs.forEach(song => {
+    song.pause();
+    song.currentTime = 0;
+  });
+
+  const currentSong = songs[index];
+
+  currentSong.play().catch(error => {
+    console.log("Audio playback issue:", error);
+  });
+
+}
+
+
+// ===================================
+// SCENE TRANSITIONS
+// ===================================
+
+function nextScene(current) {
+
+  // Play corresponding song
+  playSong(current);
+
+  // Hide current scene
+  document.getElementById("scene" + current)
+    .classList.remove("active");
+
+  // Show next scene
+  document.getElementById("scene" + (current + 1))
+    .classList.add("active");
+
+  // Celebration when opening the gift
+  if (current === 1) {
+    confetti();
+  }
+
+  // More decorations on celebration scene
+  if (current === 3) {
+    confetti();
+  }
+
+}
+
+
+// ===================================
+// FOURTH CLICK: FINAL SURPRISE
+// ===================================
+
+function finalSurprise() {
+
+  // Play fourth song
+  playSong(3);
+
+  // Show final message and link
+  document.getElementById("finalMessage")
+    .classList.remove("hidden");
+
+  document.getElementById("cakeInstruction")
+    .classList.add("hidden");
+
+  confetti();
+
+}
+
+
+// ===================================
+// CONFETTI
+// ===================================
+
+function confetti() {
+
+  const container =
+    document.getElementById("confetti");
+
+  const decorations = [
+    "💗", "✨", "🎀", "⭐", "🌸", "💕"
+  ];
+
+  for (let i = 0; i < 45; i++) {
+
+    const piece = document.createElement("span");
+
+    piece.className = "piece";
+
+    piece.textContent =
+      decorations[
+        Math.floor(Math.random() * decorations.length)
+      ];
+
+    piece.style.left = Math.random() * 100 + "vw";
+
+    piece.style.animationDelay =
+      Math.random() * 1.5 + "s";
+
+    container.appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    }, 5000);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
